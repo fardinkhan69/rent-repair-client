@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GariRent N Repair | Your Car. Your Rules.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800;900&amp;family=Manrope:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#f1f1ef",
+              "surface-dim": "#dadad8",
+              "on-secondary": "#ffffff",
+              "surface-bright": "#f9f9f7",
+              "surface-container-high": "#e8e8e6",
+              "tertiary-fixed": "#e2e0fc",
+              "inverse-primary": "#ffb599",
+              "error-container": "#ffdad6",
+              "on-tertiary-container": "#fffbff",
+              "primary-fixed-dim": "#ffb599",
+              "on-tertiary-fixed": "#1a1a2e",
+              "background": "#f9f9f7",
+              "surface-container-lowest": "#ffffff",
+              "on-primary": "#ffffff",
+              "on-secondary-container": "#616171",
+              "on-primary-container": "#fffbff",
+              "secondary-container": "#dfdef0",
+              "on-primary-fixed": "#370e00",
+              "inverse-surface": "#2f3130",
+              "surface-container-low": "#f4f4f2",
+              "surface-variant": "#e2e3e1",
+              "surface-tint": "#a63b00",
+              "on-secondary-fixed": "#1a1b28",
+              "primary-fixed": "#ffdbce",
+              "surface": "#f9f9f7",
+              "on-surface-variant": "#584239",
+              "error": "#ba1a1a",
+              "on-error": "#ffffff",
+              "secondary-fixed": "#e2e1f3",
+              "secondary-fixed-dim": "#c6c5d7",
+              "outline-variant": "#e0c0b4",
+              "secondary": "#5d5d6d",
+              "primary-container": "#c84d0e",
+              "surface-container-highest": "#e2e3e1",
+              "on-error-container": "#93000a",
+              "on-secondary-fixed-variant": "#454654",
+              "on-primary-fixed-variant": "#7f2b00",
+              "primary": "#a23900",
+              "on-tertiary-fixed-variant": "#45455b",
+              "on-background": "#1a1c1b",
+              "outline": "#8c7167",
+              "surface-container": "#eeeeec",
+              "tertiary": "#5a5a71",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#1a1c1b",
+              "tertiary-container": "#73728b",
+              "tertiary-fixed-dim": "#c6c4df"
+            },
+            fontFamily: {
+              "headline": ["Epilogue", "sans-serif"],
+              "body": ["Manrope", "sans-serif"],
+              "label": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .kinetic-gradient {
+        background: radial-gradient(circle at 0% 0%, rgba(228, 97, 36, 0.05) 0%, transparent 50%),
+                    radial-gradient(circle at 100% 100%, rgba(228, 97, 36, 0.03) 0%, transparent 50%);
+      }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<nav class="flex justify-between items-center h-20 px-6 md:px-12 max-w-screen-2xl mx-auto">
+<div class="text-xl font-black tracking-tighter text-zinc-900 dark:text-zinc-50 font-headline">
+                GariRent N Repair
+            </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-orange-600 dark:text-orange-500 font-bold border-b-2 border-orange-600 transition-colors" href="#">Rent</a>
+<a class="text-zinc-600 dark:text-zinc-400 font-medium hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Repair</a>
+<a class="text-zinc-600 dark:text-zinc-400 font-medium hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">How It Works</a>
+<a class="text-zinc-600 dark:text-zinc-400 font-medium hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">About</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:block text-zinc-600 dark:text-zinc-400 font-medium hover:opacity-80 transition-all duration-300">Sign In</button>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-bold scale-95 active:scale-90 transition-transform hover:opacity-90">Get Started</button>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[calc(100vh-80px)] flex flex-col items-center justify-center px-6 overflow-hidden kinetic-gradient">
+<div class="max-w-5xl mx-auto text-center relative z-10">
+<h1 class="font-headline font-black text-6xl md:text-[5.5rem] leading-[0.95] tracking-tight text-tertiary-fixed mb-8">
+                    Your Car.<br/>
+<span class="text-primary">Your Rules.</span>
+</h1>
+<p class="text-secondary text-xl md:text-2xl max-w-2xl mx-auto mb-12 font-medium leading-relaxed">
+                    The premium automotive marketplace for high-performance rentals and precision maintenance services.
+                </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+<button class="bg-primary text-on-primary px-10 py-5 rounded-full font-bold text-lg flex items-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-primary/10">
+                        Browse Cars <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="bg-surface-container-high border border-outline-variant px-10 py-5 rounded-full font-bold text-lg hover:bg-surface-container-highest transition-all">
+                        Find a Repair Shop
+                    </button>
+</div>
+<div class="flex flex-wrap justify-center gap-3">
+<span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span> Certified Hosts
+                    </span>
+<span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">security</span> Fully Insured
+                    </span>
+<span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span> 4.9/5 Rating
+                    </span>
+</div>
+</div>
+<!-- Abstract background shape -->
+<div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-full h-[600px] bg-surface-container-low rounded-[100%] blur-3xl opacity-50 -z-10"></div>
+</section>
+<!-- Dual Showcase -->
+<section class="py-28 px-6 md:px-12 max-w-screen-2xl mx-auto">
+<div class="grid md:grid-cols-2 gap-8">
+<!-- Left Card -->
+<div class="group relative bg-surface-container-lowest rounded-xl p-8 md:p-12 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-on-surface/5 border border-outline-variant/20">
+<div class="mb-8">
+<h2 class="font-headline text-4xl font-extrabold text-tertiary-fixed mb-2">Premium Car Rental</h2>
+<p class="text-secondary text-lg">Drive the extraordinary.</p>
+</div>
+<div class="aspect-[16/9] w-full rounded-lg overflow-hidden mb-8 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Modern high-performance sports car on a scenic road" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHyfaeVrQcL1pORFXmap4eSTnZwQUkEcXSVnhXWvuYshTGzizKGUVr4QdNxlrtnJCjaXUOG48s295kiH0hwsXk2biDJSxyrdYLDc6AZJ0uaXkoXJAQ2sJasUElLWYQHFCuhUjZetF-F9kB1IcBahuASBrCemqGmgJwLY9e2oOegiXXK8zQYS13p-xfcDvze6lkg1yYxOwDUclj1wB0hvZdi5IKzqqaWbHeHzmLh7MBBb3fvYaUXOlroTOMPBok0zZd4PVF6u3259Z5"/>
+</div>
+<a class="inline-flex items-center gap-2 text-primary font-bold text-lg group/link" href="#">
+                        Browse Fleet 
+                        <span class="material-symbols-outlined transition-transform group-hover/link:translate-x-1">arrow_forward</span>
+</a>
+</div>
+<!-- Right Card -->
+<div class="group relative bg-surface-container-lowest rounded-xl p-8 md:p-12 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-on-surface/5 border border-outline-variant/20">
+<div class="mb-8">
+<h2 class="font-headline text-4xl font-extrabold text-tertiary-fixed mb-2">Expert Repair Services</h2>
+<p class="text-secondary text-lg">Precision, trust, and speed.</p>
+</div>
+<div class="aspect-[16/9] w-full rounded-lg overflow-hidden mb-8 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Professional mechanic working in a high-end garage bay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZM_2LYMhU_kKW6Oq-iZcdLK9YjyZnWisnrc5Ehn7oqviNBDf23jHDNVsC9hms4mflbfp-WFY5HqF6fJxVEpDUXoxzqTEWPCjbPOGnxAfBbCA_6YbSyKl8Zat9zlO9glblWU3uNqKWhTAoNYGEx7ZMuk_k7f-db7ZTcLwk0cBjK_Dnn1JyqiNvrQWEq-UlmwcC0OXfrAAv-WQrQNXkboRS2h1mwMAyvH87oIH8Jw7AjAAwpFnfw0fQGoTI9tyhhjMzpU9bZTu2uA16"/>
+</div>
+<a class="inline-flex items-center gap-2 text-primary font-bold text-lg group/link" href="#">
+                        View Shops 
+                        <span class="material-symbols-outlined transition-transform group-hover/link:translate-x-1">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="py-28 bg-surface-container-low">
+<div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+<div class="text-center mb-20">
+<h2 class="font-headline text-5xl md:text-6xl font-black text-tertiary-fixed mb-6 tracking-tight">Effortlessly Simple.</h2>
+<p class="text-secondary text-lg max-w-xl mx-auto">Three steps to your next journey or a perfectly tuned engine.</p>
+</div>
+<div class="relative grid md:grid-cols-3 gap-12">
+<!-- Connecting line -->
+<div class="hidden md:block absolute top-1/2 left-0 w-full h-px bg-outline-variant/30 -translate-y-1/2 z-0"></div>
+<!-- Step 1 -->
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="mb-6 bg-surface-container-lowest w-20 h-20 rounded-2xl shadow-sm border border-outline-variant flex items-center justify-center text-primary relative">
+<span class="material-symbols-outlined text-4xl" data-icon="magnifying_glass">magnification_large</span>
+<div class="absolute -top-3 -right-3 bg-primary text-on-primary text-xs font-bold w-8 h-8 rounded-full flex items-center justify-center">01</div>
+</div>
+<h3 class="font-headline text-2xl font-bold text-tertiary-fixed mb-3">Search &amp; Discover</h3>
+<p class="text-secondary leading-relaxed">Browse thousands of premium vehicles or certified repair shops in your area.</p>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="mb-6 bg-surface-container-lowest w-20 h-20 rounded-2xl shadow-sm border border-outline-variant flex items-center justify-center text-primary relative">
+<span class="material-symbols-outlined text-4xl" data-icon="calendar_check">calendar_check</span>
+<div class="absolute -top-3 -right-3 bg-primary text-on-primary text-xs font-bold w-8 h-8 rounded-full flex items-center justify-center">02</div>
+</div>
+<h3 class="font-headline text-2xl font-bold text-tertiary-fixed mb-3">Book Instantly</h3>
+<p class="text-secondary leading-relaxed">Secure your rental or service appointment with our transparent booking system.</p>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="mb-6 bg-surface-container-lowest w-20 h-20 rounded-2xl shadow-sm border border-outline-variant flex items-center justify-center text-primary relative">
+<span class="material-symbols-outlined text-4xl" data-icon="steering_wheel">sports_motorsports</span>
+<div class="absolute -top-3 -right-3 bg-primary text-on-primary text-xs font-bold w-8 h-8 rounded-full flex items-center justify-center">03</div>
+</div>
+<h3 class="font-headline text-2xl font-bold text-tertiary-fixed mb-3">Drive or Repair</h3>
+<p class="text-secondary leading-relaxed">Pick up your keys or drop off your vehicle for expert professional care.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Metrics Band -->
+<section class="py-20 bg-primary text-on-primary">
+<div class="max-w-screen-2xl mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+<div>
+<div class="font-headline text-4xl md:text-5xl font-black mb-2">10,000+</div>
+<div class="text-on-primary/70 uppercase tracking-widest text-xs font-bold">Cars Rented</div>
+</div>
+<div>
+<div class="font-headline text-4xl md:text-5xl font-black mb-2">500+</div>
+<div class="text-on-primary/70 uppercase tracking-widest text-xs font-bold">Shops</div>
+</div>
+<div>
+<div class="font-headline text-4xl md:text-5xl font-black mb-2">25,000+</div>
+<div class="text-on-primary/70 uppercase tracking-widest text-xs font-bold">Customers</div>
+</div>
+<div>
+<div class="font-headline text-4xl md:text-5xl font-black mb-2">4.9★</div>
+<div class="text-on-primary/70 uppercase tracking-widest text-xs font-bold">Rating</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-28 px-6 md:px-12 max-w-screen-2xl mx-auto">
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="bg-surface-container-lowest p-10 rounded-xl border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<div class="flex gap-1 text-primary mb-6">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-xl italic text-secondary leading-relaxed mb-8">"The rental process was seamless. I found a luxury sedan for my weekend trip in minutes. Exceptional quality and service."</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of Alex B." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEWnPmEuKW9CPzWGMuiPeNArMpmkFoQdodin1-gzDvM9N8XMhjqA8t1OF5agjlP_wJ1d0uHsmLHulBxd_hn0-33vtCvZdWB7e-0n17pGWDhYDzITTQhpZ2Ng7whYAA_vDQ1LpddaKNuK7CwYc9HvDS_602IrrsDYu_IjQRV_9ZceXfelwpP4e96567u8h_tWG0ek6Np_jhB2iWfXWn9n0M8quKNZkq-ku4-AQuFIrf9AZxV-OmcfI7BCrudC8pY1SvBSfyZBQ6nQAt"/>
+</div>
+<div>
+<p class="font-bold text-tertiary-fixed">Alex B.</p>
+<p class="text-sm text-secondary/70">Car Owner</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-surface-container-lowest p-10 rounded-xl border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<div class="flex gap-1 text-primary mb-6">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<p class="text-xl italic text-secondary leading-relaxed mb-8">"I finally found a repair shop that speaks my language. Precise diagnosis and extremely fast turnaround. Highly recommended."</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of Sarah M." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHNlbFslnNo6tW4wCNn017ljOx51uFF_UNRAhvM2XnEv7IeEFwbgTtyThgZjP9zXQGqvuB3NvA4uFTQMXnngNpAA4rNHhHThwbVkey_QeqHAIBqNs9IK22PaEDvbq5EejjpVNrr-IITbG8Gp1MmlGinB9Ut6mmouW3KA6WXTfhPKysIKu2_CAJEgXVvGuggsCfAxXHONVwe3Y2JfHJsG1Y-sIIVngo0iLp0qyCWoI4H5jgOcNz0zs_Q3uUS1Hb1FuzcTw3QB8XCeEc"/>
+</div>
+<div>
+<p class="font-bold text-tertiary-fixed">Sarah M.</p>
+<p class="text-sm text-secondary/70">SUV Enthusiast</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-surface-container-lowest p-10 rounded-xl border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<div class="flex gap-1 text-primary mb-6">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-xl italic text-secondary leading-relaxed mb-8">"The flexibility GariRent provides is unmatched. Being able to list my garage services alongside rentals is brilliant."</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of Marcus K." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgryTpyBLulYm9XJ0sEDyo4hXDtTEXBnPhUM51GBaDMWRjuRMqw3QIk1JgaE3oiVokzd2ZXcMCCuPL8h1APrdQfAaGRLVXplxcSfnzxHM13V8wpir7-pN6aV8i-5Cdg_vpc4W4aVwdW8cbvOkB3KFRns27U76IzSeVqmdb8svlyIpewCidsUPhLKm8xGrmA8gBCsJqv5LAg3QlQ0-3wjTHRPo_voI9GU1OAjTv6X5BfqI4-MXASRqIeWYvrhkZ7Gz_x1vGS2j06wK8"/>
+</div>
+<div>
+<p class="font-bold text-tertiary-fixed">Marcus K.</p>
+<p class="text-sm text-secondary/70">Shop Owner</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-28 px-6 md:px-12">
+<div class="max-w-screen-2xl mx-auto bg-[#1A1A2E] rounded-2xl p-12 md:p-24 text-center relative overflow-hidden">
+<div class="relative z-10">
+<h2 class="font-headline text-5xl md:text-7xl font-black text-white mb-6 tracking-tight">Ready to Get Started?</h2>
+<p class="text-white/70 text-xl max-w-2xl mx-auto mb-12">Join thousands of drivers and shops who have redefined the automotive experience.</p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<button class="bg-primary text-on-primary px-12 py-5 rounded-full font-bold text-lg hover:opacity-90 transition-all">
+                            Rent a Car
+                        </button>
+<button class="bg-transparent border border-white text-white px-12 py-5 rounded-full font-bold text-lg hover:bg-white/10 transition-all">
+                            List Your Shop
+                        </button>
+</div>
+</div>
+<!-- Artistic accent -->
+<div class="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
+<div class="absolute bottom-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/2"></div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#f9f9f7] dark:bg-zinc-950 w-full pt-20 pb-10 border-t border-zinc-200/50 dark:border-zinc-800/50">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-12 px-6 md:px-12 max-w-screen-2xl mx-auto">
+<div class="col-span-2 md:col-span-1">
+<div class="text-lg font-black text-zinc-900 dark:text-zinc-50 mb-4 font-headline uppercase tracking-tighter">
+                    GariRent N Repair
+                </div>
+<p class="text-zinc-600 dark:text-zinc-400 max-w-xs leading-relaxed font-body">
+                    The premium destination for elite car rentals and professional repair services.
+                </p>
+</div>
+<div class="flex flex-col gap-3">
+<span class="text-zinc-900 dark:text-zinc-100 font-semibold mb-2">Marketplace</span>
+<a class="text-zinc-500 dark:text-zinc-500 hover:text-orange-600 transition-colors hover:translate-x-1 transition-transform duration-200" href="#">Rent</a>
+<a class="text-zinc-500 dark:text-zinc-500 hover:text-orange-600 transition-colors hover:translate-x-1 transition-transform duration-200" href="#">Repair</a>
+<a class="text-zinc-500 dark:text-zinc-500 hover:text-orange-600 transition-colors hover:translate-x-1 transition-transform duration-200" href="#">How It Works</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="text-zinc-900 dark:text-zinc-100 font-semibold mb-2">Company</span>
+<a class="text-zinc-500 dark:text-zinc-500 hover:text-orange-600 transition-colors hover:translate-x-1 transition-transform duration-200" href="#">About</a>
+<a class="text-zinc-500 dark:text-zinc-500 hover:text-orange-600 transition-colors hover:translate-x-1 transition-transform duration-200" href="#">Support</a>
+<a class="text-zinc-500 dark:text-zinc-500 hover:text-orange-600 transition-colors hover:translate-x-1 transition-transform duration-200" href="#">Contact Us</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="text-zinc-900 dark:text-zinc-100 font-semibold mb-2">Legal</span>
+<a class="text-zinc-500 dark:text-zinc-500 hover:text-orange-600 transition-colors hover:translate-x-1 transition-transform duration-200" href="#">Privacy Policy</a>
+<a class="text-zinc-500 dark:text-zinc-500 hover:text-orange-600 transition-colors hover:translate-x-1 transition-transform duration-200" href="#">Terms of Service</a>
+</div>
+</div>
+<div class="max-w-screen-2xl mx-auto px-6 md:px-12 mt-20 pt-8 border-t border-zinc-200/30 dark:border-zinc-800/30 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-zinc-600 dark:text-zinc-400 text-sm">© 2024 GariRent N Repair. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-zinc-400 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="text-zinc-400 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-zinc-400 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">chat</span></a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,31 @@
+{
+  "name": "projects/13191145470599301474",
+  "projectId": "13191145470599301474",
+  "title": "CarRentRepair Marketplace",
+  "visibility": "PRIVATE",
+  "projectType": "PROJECT_DESIGN",
+  "origin": "STITCH",
+  "deviceType": "DESKTOP",
+  "designTheme": {
+    "colorMode": "LIGHT",
+    "font": "EPILOGUE",
+    "roundness": "ROUND_EIGHT",
+    "customColor": "#E46124",
+    "headlineFont": "EPILOGUE",
+    "bodyFont": "MANROPE",
+    "labelFont": "MANROPE"
+  },
+  "screens": {
+    "landing": {
+      "id": "06409a705c0b4a04b93263584eca5f88",
+      "sourceScreen": "projects/13191145470599301474/screens/06409a705c0b4a04b93263584eca5f88",
+      "x": 0,
+      "y": 0,
+      "width": 2560,
+      "height": 8626
+    }
+  },
+  "metadata": {
+    "userRole": "OWNER"
+  }
+}

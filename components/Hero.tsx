@@ -1,98 +1,235 @@
 "use client";
 
+import { useRef, useEffect, useState, useCallback } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { ChevronRight, ShieldCheck, MapPin } from "lucide-react";
+import gsap from "gsap";
+import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const slides = [
+  {
+    image: "/assets/hero_slide_1.png",
+    headline: "Arrive in Style and Comfort",
+    highlight: "GariRentNRepair",
+    subtitle:
+      "Premium chauffeured car rentals for business, leisure, and special occasions.",
+  },
+  {
+    image: "/assets/hero_slide_2.png",
+    headline: "Experience the Thrill of",
+    highlight: "Luxury Driving",
+    subtitle:
+      "Handpicked exotic cars ready for your next unforgettable journey.",
+  },
+  {
+    image: "/assets/hero_slide_3.png",
+    headline: "Your Ride, Your Way with",
+    highlight: "Premium SUVs",
+    subtitle:
+      "Spacious, powerful, and refined — perfect for city or adventure.",
+  },
+];
 
 export default function Hero() {
+  const [current, setCurrent] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const textRef = useRef<HTMLDivElement>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const animateText = useCallback(() => {
+    if (!textRef.current) return;
+    const elements = textRef.current.querySelectorAll("[data-animate]");
+    gsap.fromTo(
+      elements,
+      { opacity: 0, y: 40 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: "power3.out",
+      }
+    );
+  }, []);
+
+  const goToSlide = useCallback(
+    (index: number) => {
+      if (isAnimating) return;
+      setIsAnimating(true);
+      setCurrent(index);
+      setTimeout(() => {
+        animateText();
+        setIsAnimating(false);
+      }, 100);
+    },
+    [isAnimating, animateText]
+  );
+
+  const nextSlide = useCallback(() => {
+    goToSlide((current + 1) % slides.length);
+  }, [current, goToSlide]);
+
+  const prevSlide = useCallback(() => {
+    goToSlide((current - 1 + slides.length) % slides.length);
+  }, [current, goToSlide]);
+
+  // Auto-play
+  useEffect(() => {
+    timerRef.current = setInterval(nextSlide, 5000);
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [nextSlide]);
+
+  // Initial animation
+  useEffect(() => {
+    animateText();
+  }, [animateText]);
+
+  const slide = slides[current];
+
   return (
-    <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
-      {/* Background Image Setup */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/assets/luxury_sports_car_hero_1773917745808.png"
-          alt="Luxury sports car"
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
-        {/* Gradient overlays for readability */}
-        <div className="absolute inset-0 bg-linear-to-b from-black/60 via-black/40 to-black/90" />
-        <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/30 to-transparent" />
-      </div>
+    <section className="relative h-svh w-full overflow-hidden">
+      {/* Slide Images */}
+      {slides.map((s, i) => (
+        <div
+          key={i}
+          className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+            i === current ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <Image
+            src={s.image}
+            alt={s.headline}
+            fill
+            priority={i === 0}
+            className="object-cover"
+            sizes="100vw"
+          />
+          {/* Dark overlay */}
+          <div className="absolute inset-0 bg-black/50" />
+        </div>
+      ))}
 
-      <div className="container relative z-10 mx-auto px-6 md:px-12 pt-32 pb-20">
-        <div className="max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md mb-6"
+      {/* Content */}
+      <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-5">
+        <div ref={textRef} className="max-w-3xl mx-auto">
+          <h1
+            data-animate
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight text-white mb-6 font-display"
           >
-            <span className="flex h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-xs font-medium text-zinc-200">New premium models available</span>
-          </motion.div>
-          
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-5xl md:text-7xl font-bold tracking-tight text-white mb-6 leading-[1.1]"
+            {slide.headline}{" "}
+            <span className="text-primary">{slide.highlight}</span>
+          </h1>
+          <p
+            data-animate
+            className="text-base sm:text-lg text-white/70 mb-10 max-w-xl mx-auto leading-relaxed"
           >
-            Experience the thrill of <span className="text-transparent bg-clip-text bg-linear-to-r from-zinc-200 to-zinc-500">true luxury</span>.
-          </motion.h1>
+            {slide.subtitle}
+          </p>
+          <div data-animate>
+            <Button
+              size="lg"
+              className="bg-primary hover:bg-accent-orange-hover text-white font-semibold px-8 h-12 rounded-lg gap-2.5 text-sm"
+            >
+              Start Booking <CalendarDays size={16} />
+            </Button>
+          </div>
+        </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg md:text-xl text-zinc-300 mb-10 max-w-xl leading-relaxed"
+        {/* Slider Controls */}
+        <div className="absolute bottom-32 sm:bottom-28 left-1/2 -translate-x-1/2 flex items-center gap-3">
+          <button
+            onClick={prevSlide}
+            className="p-2 rounded-full border border-white/20 text-white/60 hover:text-white hover:border-white/40 transition-all backdrop-blur-sm"
+            aria-label="Previous slide"
           >
-            Rent the world&apos;s most exclusive vehicles. Exceptional service, pristine condition, and an unforgettable driving experience.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4"
+            <ChevronLeft size={18} />
+          </button>
+          <div className="flex gap-2">
+            {slides.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => goToSlide(i)}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  i === current
+                    ? "w-8 bg-primary"
+                    : "w-4 bg-white/30 hover:bg-white/50"
+                }`}
+                aria-label={`Go to slide ${i + 1}`}
+              />
+            ))}
+          </div>
+          <button
+            onClick={nextSlide}
+            className="p-2 rounded-full border border-white/20 text-white/60 hover:text-white hover:border-white/40 transition-all backdrop-blur-sm"
+            aria-label="Next slide"
           >
-            <button className="flex items-center justify-center gap-2 bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-zinc-200 transition-colors">
-              Explore Fleet <ChevronRight size={20} />
-            </button>
-            <button className="flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full font-medium text-lg hover:bg-white/20 transition-colors">
-              View Services
-            </button>
-          </motion.div>
-
-          {/* Trust indicators */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="mt-16 flex flex-wrap gap-8 items-center"
-          >
-            <div className="flex items-center gap-3">
-              <ShieldCheck className="text-zinc-400" size={24} />
-              <div className="flex flex-col">
-                <span className="text-sm font-semibold text-white">Fully Insured</span>
-                <span className="text-xs text-zinc-400">Comprehensive coverage</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <MapPin className="text-zinc-400" size={24} />
-              <div className="flex flex-col">
-                <span className="text-sm font-semibold text-white">Global Access</span>
-                <span className="text-xs text-zinc-400">50+ Locations worldwide</span>
-              </div>
-            </div>
-          </motion.div>
+            <ChevronRight size={18} />
+          </button>
         </div>
       </div>
-      
-      {/* Decorative gradient blur at bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-linear-to-t from-black to-transparent z-10" />
+
+      {/* Booking Form Bar */}
+      <div className="absolute bottom-0 left-0 right-0 z-20">
+        <div className="container mx-auto px-5 md:px-8">
+          <div className="bg-card/95 backdrop-blur-xl border border-border/80 rounded-t-2xl px-6 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end shadow-lg shadow-black/5 dark:shadow-black/20">
+            {/* Pick-up Location */}
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-semibold text-muted-foreground tracking-wide">
+                Pick-up Location
+              </label>
+              <input
+                type="text"
+                placeholder="Area name"
+                className="bg-secondary border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+            </div>
+            {/* Destination */}
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-semibold text-muted-foreground tracking-wide">
+                Destination
+              </label>
+              <input
+                type="text"
+                placeholder="Where to?"
+                className="bg-secondary border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+            </div>
+            {/* Date & Time */}
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-semibold text-muted-foreground tracking-wide">
+                Date &amp; Time
+              </label>
+              <input
+                type="text"
+                placeholder="dd/mm/yyyy"
+                className="bg-secondary border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+            </div>
+            {/* Vehicle Type */}
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-semibold text-muted-foreground tracking-wide">
+                Vehicle Type
+              </label>
+              <select className="bg-secondary border border-border rounded-lg px-3.5 py-2.5 text-sm text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary appearance-none">
+                <option>Select</option>
+                <option>Sedan</option>
+                <option>SUV</option>
+                <option>Sports Car</option>
+                <option>Luxury</option>
+              </select>
+            </div>
+            {/* CTA */}
+            <Button
+              size="lg"
+              className="bg-primary hover:bg-accent-orange-hover text-white font-semibold h-11 rounded-lg gap-2 text-sm w-full"
+            >
+              Book Car Now <CalendarDays size={15} />
+            </Button>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
