@@ -18,9 +18,12 @@ import {
   ShieldCheck,
   Sparkles,
   UserRound,
+  Car,
+  Wrench,
 } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
+import { addMyRole } from "@/lib/dashboard-api";
 import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -34,6 +37,28 @@ import {
 import { cn } from "@/lib/utils";
 
 type AuthMode = "sign-in" | "sign-up";
+type RegisterRole = "customer" | "driver" | "shop_owner";
+
+const roleOptions: { value: RegisterRole; label: string; icon: ComponentType<{ className?: string }>; description: string }[] = [
+  {
+    value: "customer",
+    label: "Customer",
+    icon: UserRound,
+    description: "Rent cars and book repair services.",
+  },
+  {
+    value: "driver",
+    label: "Driver",
+    icon: Car,
+    description: "Offer rides and list your vehicle for rent.",
+  },
+  {
+    value: "shop_owner",
+    label: "Shop Owner",
+    icon: Wrench,
+    description: "Register your repair workshop and manage bookings.",
+  },
+];
 
 type AuthScreenProps = {
   mode: AuthMode;
@@ -128,6 +153,7 @@ export function AuthScreen({
     password: "",
     confirmPassword: "",
   });
+  const [selectedRole, setSelectedRole] = useState<RegisterRole>("customer");
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -159,6 +185,15 @@ export function AuthScreen({
           if (response.error) {
             setError(response.error.message ?? "Unable to create your account.");
             return;
+          }
+
+          // Assign selected role after account creation
+          if (selectedRole !== "customer") {
+            try {
+              await addMyRole(selectedRole);
+            } catch {
+              // Role assignment is best-effort; don't block the sign-up flow
+            }
           }
 
           setSuccess("Account created. Redirecting...");
@@ -354,14 +389,46 @@ export function AuthScreen({
 
               <form onSubmit={submit} className="space-y-4">
                 {isSignUp ? (
-                  <FormField
-                    label="Full name"
-                    icon={UserRound}
-                    value={form.name}
-                    onChange={updateField("name")}
-                    placeholder="Your name"
-                    autoComplete="name"
-                  />
+                  <>
+                    {/* Role selector */}
+                    <div className="space-y-2">
+                      <span className="text-sm font-medium text-foreground">Register as</span>
+                      <div className="grid grid-cols-3 gap-2">
+                        {roleOptions.map((role) => {
+                          const RoleIcon = role.icon;
+                          const isSelected = selectedRole === role.value;
+                          return (
+                            <button
+                              key={role.value}
+                              type="button"
+                              onClick={() => setSelectedRole(role.value)}
+                              className={cn(
+                                "flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center transition-all duration-150",
+                                isSelected
+                                  ? "border-primary bg-primary/10 text-primary shadow-sm shadow-primary/10"
+                                  : "border-border/60 bg-background/50 text-muted-foreground hover:border-primary/40 hover:bg-primary/5"
+                              )}
+                            >
+                              <RoleIcon className="size-4" />
+                              <span className="text-xs font-semibold leading-tight">{role.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <p className="text-xs text-muted-foreground pl-0.5">
+                        {roleOptions.find((r) => r.value === selectedRole)?.description}
+                      </p>
+                    </div>
+
+                    <FormField
+                      label="Full name"
+                      icon={UserRound}
+                      value={form.name}
+                      onChange={updateField("name")}
+                      placeholder="Your name"
+                      autoComplete="name"
+                    />
+                  </>
                 ) : null}
 
                 <FormField

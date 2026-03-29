@@ -22,6 +22,9 @@ export interface FilterState {
   maxPrice: string;
   seats: string;
   sortBy: string;
+  district: string;
+  startDate: string;
+  endDate: string;
 }
 
 export const INITIAL_FILTERS: FilterState = {
@@ -33,6 +36,9 @@ export const INITIAL_FILTERS: FilterState = {
   maxPrice: "",
   seats: "",
   sortBy: "newest",
+  district: "",
+  startDate: "",
+  endDate: "",
 };
 
 /* ───────────── Option lists ─────────────── */
@@ -151,6 +157,7 @@ function PillGroup({
 interface FilterPanelContentProps {
   filters: FilterState;
   brands: string[];
+  districts: string[];
   priceRangeInvalid?: boolean;
   onFilterChange: <K extends keyof FilterState>(
     key: K,
@@ -163,6 +170,7 @@ interface FilterPanelContentProps {
 function FilterPanelContent({
   filters,
   brands,
+  districts,
   priceRangeInvalid,
   onFilterChange,
   onReset,
@@ -172,6 +180,8 @@ function FilterPanelContent({
     { value: "", label: "All Brands" },
     ...brands.map((b) => ({ value: b, label: b })),
   ];
+
+  const today = new Date().toISOString().split("T")[0];
 
   return (
     <div className="space-y-0">
@@ -207,6 +217,58 @@ function FilterPanelContent({
             </option>
           ))}
         </select>
+      </FilterSection>
+
+      {/* Location (District) */}
+      {districts.length > 0 && (
+        <FilterSection title="Location">
+          <select
+            value={filters.district}
+            aria-label="Filter by district"
+            onChange={(e) => onFilterChange("district", e.target.value)}
+            className="w-full py-2 px-3 text-sm bg-secondary/50 border border-border/50 rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all"
+          >
+            <option value="">All Locations</option>
+            {districts.map((d) => (
+              <option key={d} value={d}>
+                {d}
+              </option>
+            ))}
+          </select>
+        </FilterSection>
+      )}
+
+      {/* Rental Period */}
+      <FilterSection title="Rental Period" defaultOpen={!!(filters.startDate || filters.endDate)}>
+        <div className="space-y-2">
+          <div className="flex flex-col gap-1">
+            <label className="text-[11px] text-muted-foreground">From</label>
+            <input
+              type="date"
+              value={filters.startDate}
+              min={today}
+              aria-label="Rental start date"
+              onChange={(e) => {
+                onFilterChange("startDate", e.target.value);
+                if (filters.endDate && e.target.value > filters.endDate) {
+                  onFilterChange("endDate", "");
+                }
+              }}
+              className="w-full py-2 px-3 text-sm bg-secondary/50 border border-border/50 rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all"
+            />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label className="text-[11px] text-muted-foreground">To</label>
+            <input
+              type="date"
+              value={filters.endDate}
+              min={filters.startDate || today}
+              aria-label="Rental end date"
+              onChange={(e) => onFilterChange("endDate", e.target.value)}
+              className="w-full py-2 px-3 text-sm bg-secondary/50 border border-border/50 rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all"
+            />
+          </div>
+        </div>
       </FilterSection>
 
       {/* Brand */}
@@ -299,6 +361,7 @@ function FilterPanelContent({
 interface CarFiltersProps {
   filters: FilterState;
   brands: string[];
+  districts: string[];
   priceRangeInvalid?: boolean;
   onFilterChange: <K extends keyof FilterState>(
     key: K,

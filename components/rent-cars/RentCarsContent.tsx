@@ -26,6 +26,7 @@ interface PaginatedCarsResponse {
 
 interface FilterOptionsResponse {
   brands: string[];
+  districts: string[];
 }
 
 type SearchParamsLike = Pick<URLSearchParams, "get" | "toString">;
@@ -42,6 +43,9 @@ function getFiltersFromSearchParams(searchParams: SearchParamsLike): FilterState
     maxPrice: searchParams.get("maxPrice") ?? "",
     seats: searchParams.get("seats") ?? "",
     sortBy: searchParams.get("sortBy") ?? INITIAL_FILTERS.sortBy,
+    district: searchParams.get("district") ?? "",
+    startDate: searchParams.get("startDate") ?? "",
+    endDate: searchParams.get("endDate") ?? "",
   };
 }
 
@@ -63,6 +67,9 @@ function buildListingSearchParams(filters: FilterState, page: number): string {
   if (filters.minPrice) params.set("minPrice", filters.minPrice);
   if (filters.maxPrice) params.set("maxPrice", filters.maxPrice);
   if (filters.seats) params.set("seats", filters.seats);
+  if (filters.district) params.set("district", filters.district);
+  if (filters.startDate) params.set("startDate", filters.startDate);
+  if (filters.endDate) params.set("endDate", filters.endDate);
   if (page > 1) params.set("page", String(page));
 
   return params.toString();
@@ -77,7 +84,10 @@ function areFiltersEqual(a: FilterState, b: FilterState): boolean {
     a.minPrice === b.minPrice &&
     a.maxPrice === b.maxPrice &&
     a.seats === b.seats &&
-    a.sortBy === b.sortBy
+    a.sortBy === b.sortBy &&
+    a.district === b.district &&
+    a.startDate === b.startDate &&
+    a.endDate === b.endDate
   );
 }
 
@@ -111,6 +121,7 @@ export default function RentCarsContent() {
   );
   const [page, setPage] = useState(() => getPageFromSearchParams(searchParams));
   const [brands, setBrands] = useState<string[]>([]);
+  const [districts, setDistricts] = useState<string[]>([]);
   const [data, setData] = useState<PaginatedCarsResponse>({
     cars: [],
     total: 0,
@@ -155,9 +166,12 @@ export default function RentCarsContent() {
 
   useEffect(() => {
     fetchApi<FilterOptionsResponse>("/cars/filters")
-      .then((res) => setBrands(res.brands))
+      .then((res) => {
+        setBrands(res.brands);
+        setDistricts(res.districts ?? []);
+      })
       .catch(() => {
-        /* Silently fail — brands just won't show */
+        /* Silently fail — brands/districts just won't show */
       });
   }, []);
 
@@ -186,6 +200,9 @@ export default function RentCarsContent() {
       minPrice: debouncedMinPrice ? Number(debouncedMinPrice) : undefined,
       maxPrice: debouncedMaxPrice ? Number(debouncedMaxPrice) : undefined,
       seats: filters.seats ? Number(filters.seats) : undefined,
+      district: filters.district || undefined,
+      startDate: filters.startDate || undefined,
+      endDate: filters.endDate || undefined,
       page: page > 1 ? page : undefined,
       limit: DEFAULT_PAGE_SIZE,
     });
@@ -214,6 +231,9 @@ export default function RentCarsContent() {
     filters.seats,
     filters.sortBy,
     filters.transmission,
+    filters.district,
+    filters.startDate,
+    filters.endDate,
     page,
     priceRangeInvalid,
   ]);
@@ -236,9 +256,11 @@ export default function RentCarsContent() {
   }, []);
 
   const handleRemoveFilter = useCallback(
-    (key: keyof FilterState | "price") => {
+    (key: keyof FilterState | "price" | "dates") => {
       if (key === "price") {
         setFilters((prev) => ({ ...prev, minPrice: "", maxPrice: "" }));
+      } else if (key === "dates") {
+        setFilters((prev) => ({ ...prev, startDate: "", endDate: "" }));
       } else {
         setFilters((prev) => ({ ...prev, [key]: INITIAL_FILTERS[key] }));
       }
@@ -261,14 +283,26 @@ export default function RentCarsContent() {
     filters.minPrice,
     filters.maxPrice,
     filters.seats,
+    filters.district,
+    filters.startDate,
   ].filter(Boolean).length;
 
   const hasFilters = activeCount > 0;
 
   const activeFilterChips = useMemo(() => {
-    const chips: Array<{ key: keyof FilterState | "price"; label: string }> = [];
+    const chips: Array<{ key: keyof FilterState | "price" | "dates"; label: string }> = [];
 
     if (filters.search) chips.push({ key: "search", label: `Search: ${filters.search}` });
+    if (filters.district) chips.push({ key: "district", label: `📍 ${filters.district}` });
+    if (filters.startDate || filters.endDate) {
+      const label =
+        filters.startDate && filters.endDate
+          ? `📅 ${filters.startDate} → ${filters.endDate}`
+          : filters.startDate
+            ? `📅 From ${filters.startDate}`
+            : `📅 Until ${filters.endDate}`;
+      chips.push({ key: "dates", label });
+    }
     if (filters.brand) chips.push({ key: "brand", label: filters.brand });
     if (filters.transmission) {
       chips.push({
@@ -392,6 +426,7 @@ export default function RentCarsContent() {
               <CarFiltersMobile
                 filters={filters}
                 brands={brands}
+                districts={districts}
                 priceRangeInvalid={priceRangeInvalid}
                 onFilterChange={handleFilterChange}
                 onReset={handleReset}
@@ -436,6 +471,7 @@ export default function RentCarsContent() {
           <CarFiltersSidebar
             filters={filters}
             brands={brands}
+            districts={districts}
             priceRangeInvalid={priceRangeInvalid}
             onFilterChange={handleFilterChange}
             onReset={handleReset}

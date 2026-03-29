@@ -2,9 +2,11 @@
 
 import { useRef, useEffect, useState, useCallback } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import gsap from "gsap";
-import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { fetchApi } from "@/lib/api";
 
 const slides = [
   {
@@ -30,11 +32,42 @@ const slides = [
   },
 ];
 
+interface FilterOptions {
+  brands: string[];
+  districts: string[];
+}
+
 export default function Hero() {
+  const router = useRouter();
   const [current, setCurrent] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const textRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // Booking form state
+  const [district, setDistrict] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [districts, setDistricts] = useState<string[]>([]);
+
+  // Fetch districts on mount
+  useEffect(() => {
+    fetchApi<FilterOptions>("/cars/filters")
+      .then((res) => setDistricts(res.districts ?? []))
+      .catch(() => {});
+  }, []);
+
+  // Minimum date is today
+  const today = new Date().toISOString().split("T")[0];
+
+  const handleBookNow = () => {
+    const params = new URLSearchParams();
+    if (district) params.set("district", district);
+    if (startDate) params.set("startDate", startDate);
+    if (endDate) params.set("endDate", endDate);
+    const qs = params.toString();
+    router.push(qs ? `/rent-cars?${qs}` : "/rent-cars");
+  };
 
   const animateText = useCallback(() => {
     if (!textRef.current) return;
@@ -130,6 +163,7 @@ export default function Hero() {
           <div data-animate>
             <Button
               size="lg"
+              onClick={handleBookNow}
               className="bg-primary hover:bg-accent-orange-hover text-white font-semibold px-8 h-12 rounded-lg gap-2.5 text-sm"
             >
               Start Booking <CalendarDays size={16} />
@@ -173,59 +207,79 @@ export default function Hero() {
       {/* Booking Form Bar */}
       <div className="absolute bottom-0 left-0 right-0 z-20">
         <div className="container mx-auto px-5 md:px-8">
-          <div className="bg-card/95 backdrop-blur-xl border border-border/80 rounded-t-2xl px-6 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end shadow-lg shadow-black/5 dark:shadow-black/20">
-            {/* Pick-up Location */}
+          <div className="bg-card/95 backdrop-blur-xl border border-border/80 rounded-t-2xl px-6 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end shadow-lg shadow-black/5 dark:shadow-black/20">
+            {/* Location */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-muted-foreground tracking-wide">
+              <label
+                htmlFor="hero-location"
+                className="text-xs font-semibold text-muted-foreground tracking-wide flex items-center gap-1.5"
+              >
+                <MapPin size={13} className="text-primary" />
                 Pick-up Location
               </label>
-              <input
-                type="text"
-                placeholder="Area name"
-                className="bg-secondary border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-            </div>
-            {/* Destination */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-muted-foreground tracking-wide">
-                Destination
-              </label>
-              <input
-                type="text"
-                placeholder="Where to?"
-                className="bg-secondary border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-            </div>
-            {/* Date & Time */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-muted-foreground tracking-wide">
-                Date &amp; Time
-              </label>
-              <input
-                type="text"
-                placeholder="dd/mm/yyyy"
-                className="bg-secondary border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-            </div>
-            {/* Vehicle Type */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-muted-foreground tracking-wide">
-                Vehicle Type
-              </label>
-              <select className="bg-secondary border border-border rounded-lg px-3.5 py-2.5 text-sm text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary appearance-none">
-                <option>Select</option>
-                <option>Sedan</option>
-                <option>SUV</option>
-                <option>Sports Car</option>
-                <option>Luxury</option>
+              <select
+                id="hero-location"
+                value={district}
+                onChange={(e) => setDistrict(e.target.value)}
+                className="bg-secondary border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary appearance-none"
+              >
+                <option value="">All Locations</option>
+                {districts.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
               </select>
+            </div>
+            {/* Pick-up Date */}
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="hero-start-date"
+                className="text-xs font-semibold text-muted-foreground tracking-wide flex items-center gap-1.5"
+              >
+                <CalendarDays size={13} className="text-primary" />
+                Pick-up Date
+              </label>
+              <input
+                id="hero-start-date"
+                type="date"
+                value={startDate}
+                min={today}
+                onChange={(e) => {
+                  setStartDate(e.target.value);
+                  // Auto-clear end date if it's before new start
+                  if (endDate && e.target.value > endDate) {
+                    setEndDate("");
+                  }
+                }}
+                className="bg-secondary border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+            </div>
+            {/* Return Date */}
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="hero-end-date"
+                className="text-xs font-semibold text-muted-foreground tracking-wide flex items-center gap-1.5"
+              >
+                <CalendarDays size={13} className="text-primary" />
+                Return Date
+              </label>
+              <input
+                id="hero-end-date"
+                type="date"
+                value={endDate}
+                min={startDate || today}
+                onChange={(e) => setEndDate(e.target.value)}
+                className="bg-secondary border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+              />
             </div>
             {/* CTA */}
             <Button
               size="lg"
+              onClick={handleBookNow}
               className="bg-primary hover:bg-accent-orange-hover text-white font-semibold h-11 rounded-lg gap-2 text-sm w-full"
             >
-              Book Car Now <CalendarDays size={15} />
+              Find Cars <CalendarDays size={15} />
             </Button>
           </div>
         </div>

@@ -134,4 +134,51 @@ export const addMyRole = (role: string) =>
   });
 
 export const getMyCars = () =>
-  fetchApi<UserCar[]>("/cars?ownerOnly=true", { credentials: "include" });
+  fetchApi<UserCar[]>("/cars/mine", { credentials: "include" });
+
+export interface CreateCarInput {
+  title: string;
+  brand: string;
+  model: string;
+  year: number;
+  transmission: "automatic" | "manual";
+  fuelType: "petrol" | "diesel" | "electric" | "hybrid" | "cng";
+  seatCount: number;
+  locationDivision: string;
+  locationDistrict: string;
+  locationArea: string;
+  dailyRate: number;
+  description?: string;
+}
+
+export const createCar = (input: CreateCarInput) =>
+  fetchApi<UserCar>("/cars", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+
+export const deleteCarListing = (carId: string) =>
+  fetchApi<UserCar>(`/cars/${carId}`, {
+    method: "DELETE",
+    credentials: "include",
+  });
+
+export interface CreateRentalBookingInput {
+  carId: string;
+  startDate: string; // ISO date string YYYY-MM-DD
+  endDate: string;
+  pickupLocation?: string;
+  dropoffLocation?: string;
+  pickupNote?: string;
+}
+
+export const createRentalBooking = (input: CreateRentalBookingInput) =>
+  fetchApi<RentalBooking>("/rental-bookings", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+
